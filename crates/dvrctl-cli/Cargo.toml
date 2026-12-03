@@ -1,0 +1,21 @@
+[package]
+name = "dvrctl-cli"
+description = "CLI de dvrctl"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "dvrctl"
+path = "src/main.rs"
+
+[dependencies]
+dvrctl-core.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+rpassword.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+dvrctl-testkit.workspace = true

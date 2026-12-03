@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=dvrctl
+GenericName=Visor de cámaras Dahua
+Comment=Ver y gestionar DVR/NVR Dahua (reemplazo ligero de SmartPSS)
+Exec=dvrctl-gui
+Icon=camera-video
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=dahua;dvr;nvr;cctv;cámaras;camaras;rtsp;smartpss;
+StartupWMClass=io.github.dvrctl.Gui

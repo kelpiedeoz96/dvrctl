@@ -1,0 +1,52 @@
+# Maintainer: Jonnathan Cundar <226630489+kelpiedeoz96@users.noreply.github.com>
+pkgname=dvrctl
+pkgver=0.5.0
+pkgrel=1
+pkgdesc="Lightweight Dahua DVR/NVR manager and viewer (CLI + GTK4/GStreamer GUI with audio, P2P by serial number), SmartPSS replacement"
+arch=('x86_64')
+license=('MIT')
+depends=('libgcc' 'glibc' 'dbus' 'glib2' 'pango' 'gtk4' 'gstreamer' 'gst-plugins-base' 'gst-plugins-good'
+         'gst-plugins-bad' 'gst-libav' 'gst-plugin-gtk4')
+makedepends=('cargo')
+optdepends=('gst-plugin-va: VA-API hardware decoding'
+            'mesa: VA-API driver for AMD/Intel GPUs'
+            'gst-plugin-pipewire: GUI audio output through PipeWire (otherwise PulseAudio/ALSA)'
+            'mpv: dvrctl view')
+options=('!lto')  # cargo already builds with LTO (see [profile.release])
+# Tarball of the current commit, created by build-pkg.fish (git archive).
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p dvrctl-cli -p dvrctl-gui
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  # Tests only use fake servers on 127.0.0.1: they never touch real devices.
+  cargo test --frozen --workspace
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/dvrctl "$pkgdir/usr/bin/dvrctl"
+  install -Dm755 target/release/dvrctl-gui "$pkgdir/usr/bin/dvrctl-gui"
+  install -Dm644 packaging/io.github.dvrctl.Gui.desktop \
+    "$pkgdir/usr/share/applications/io.github.dvrctl.Gui.desktop"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # The P2P protocol code is ported from dh-p2p (MIT).
+  install -Dm644 crates/dvrctl-core/src/p2p/LICENSE-dh-p2p \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE-dh-p2p"
+}

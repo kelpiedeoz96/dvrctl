@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# `cargo build` / `cargo test` at the root skip the GUI (GTK is heavy to compile).
+# Use `-p dvrctl-gui` or `--workspace` to include it.
+default-members = ["crates/dvrctl-core", "crates/dvrctl-cli", "crates/dvrctl-testkit"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/kelpiedeoz96/dvrctl"
+
+[workspace.dependencies]
+dvrctl-core = { path = "crates/dvrctl-core" }
+dvrctl-testkit = { path = "crates/dvrctl-testkit" }
+anyhow = "1.0.104"
+base64 = "0.23.1"
+clap = { version = "4.6.7", features = ["derive"] }
+dbus-secret-service-keyring-store = { version = "1.0.1", features = ["crypto-rust"] }
+keyring-core = "1.0.1"
+md-5 = "0.11.0"
+reqwest = { version = "0.13.5", default-features = false }
+rpassword = "7.5.4"
+serde = { version = "1.0.229", features = ["derive"] }
+sha1 = "0.11.0"
+tokio = { version = "1.54.1", default-features = false, features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util"] }
+toml = "1.2.1"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

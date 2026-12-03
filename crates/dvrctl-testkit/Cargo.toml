@@ -1,0 +1,11 @@
+[package]
+name = "dvrctl-testkit"
+description = "Servidores falsos (Dahua CGI y ONVIF) en 127.0.0.1 para los tests de dvrctl"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+md-5.workspace = true

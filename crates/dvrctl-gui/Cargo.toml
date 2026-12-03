@@ -1,0 +1,20 @@
+[package]
+name = "dvrctl-gui"
+description = "Interfaz gráfica de dvrctl (GTK4 + GStreamer)"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "dvrctl-gui"
+path = "src/main.rs"
+
+[dependencies]
+dvrctl-core.workspace = true
+anyhow.workspace = true
+gtk = { version = "0.11.5", package = "gtk4", features = ["v4_20"] }
+gst = { version = "0.25.4", package = "gstreamer" }
+serde = { workspace = true, features = ["derive"] }
+toml.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread"] }

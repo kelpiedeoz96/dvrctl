@@ -1,0 +1,9 @@
+/target
+# Paquetes de Arch generados por makepkg / build-pkg.fish
+*.pkg.tar.zst
+*.tar.gz
+/packaging/arch/pkg/
+/packaging/arch/src/
+# Configuración local de Claude Code y notas privadas
+/.claude/settings.local.json
+/CLAUDE.local.md
